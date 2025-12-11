@@ -1,42 +1,60 @@
 import datetime
+import os
+
 from flask import Flask
+import random
 
 app = Flask(__name__)
+cars = ["Chevrolet", "Renault", "Ford", "Lada"]
+cats = ["корниш-рекс", "русская голубая", "шотландская вислоухая", "мейн-кун", "манчкин"]
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BOOK_FILE = os.path.join(BASE_DIR, "war_and_peace.txt")
+with open(BOOK_FILE, "r", encoding="utf-8") as book:
+    book_text = book.read()
+    book_words = book_text.split()
+
+counter = 0
 
 
 @app.route('/hello_world')
-def test_function():
-    pass
+def hello_function():
+    return 'Hello, World!'
 
 
 @app.route('/cars')
-def test_function():
-    pass
+def cars_function():
+    global cars
+    cars = (", ".join(cars))
+    return cars
 
 
 @app.route('/cats')
-def test_function():
-    pass
+def cats_function():
+    global cats
+    return random.choice(cats)
 
 
 @app.route('/get_time/now')
-def test_function():
-    pass
+def time_now_function():
+    current_time = datetime.datetime.now()
+    return f"Точное время: {current_time}"
 
 
 @app.route('/get_time/future')
-def test_function():
-    pass
-
+def time_future_function():
+    current_time_after_hour = datetime.datetime.now() + datetime.timedelta(hours=1)
+    return f"Точное время через час будет: {str(current_time_after_hour)}"
 
 @app.route('/get_random_word')
-def test_function():
-    pass
+def random_word_function():
+    return random.choice(book_words)
 
 
 @app.route('/counter')
-def test_function():
-    pass
+def counter_function():
+    global counter
+    counter += 1
+    return f'Число заходов на эту страницу: {counter}'
 
 
 if __name__ == '__main__':
