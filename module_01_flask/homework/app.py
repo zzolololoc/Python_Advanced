@@ -57,5 +57,10 @@ def counter_function():
     return f'Число заходов на эту страницу: {counter}'
 
 
+@app.route('/hello/<username>')
+def hello_user_function(username):
+    return f'Hello, {username}!'
+
+
 if __name__ == '__main__':
     app.run(debug=True)

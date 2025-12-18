@@ -27,13 +27,49 @@ hello world!
 """
 
 from flask import Flask
-
+import os
 app = Flask(__name__)
 
 
 @app.route("/head_file/<int:size>/<path:relative_path>")
 def head_file(size: int, relative_path: str):
-    ...
+    """
+    Возвращает первые N символов указанного файла.
+
+    Параметры:
+    ----------
+    size : int
+        Количество символов для чтения из файла.
+    relative_path : str
+        Относительный путь к файлу.
+
+    Возвращает:
+    -----------
+    str
+        HTML-ответ с абсолютным путем к файлу, количеством считанных символов и содержимым.
+        В случае ошибки возвращает сообщение об ошибке.
+    """
+
+    abs_path = os.path.abspath(relative_path)
+
+    if not os.path.exists(abs_path):
+        return f"Ошибка: файл по пути <b>{abs_path}</b> не найден."
+    if not os.path.isfile(abs_path):
+        return f"Ошибка: путь <b>{abs_path}</b> не является файлом."
+
+
+    try:
+        with open(abs_path, mode="r", encoding="utf-8") as file:
+            result_text = file.read(size)
+    except Exception() as e:
+        return f"Ошибка при открытии файла: {e}"
+
+    result_size = len(result_text)
+
+    response = f"<b>{abs_path}</b> {result_size}<br>{result_text}"
+    return response
+
+
 
 
 if __name__ == "__main__":

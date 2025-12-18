@@ -38,10 +38,55 @@ import sys
 
 
 def decrypt(encryption: str) -> str:
-    ...
+    """
+        Дешифрует строку, удаляя символы в соответствии с количеством последовательных точек.
+
+        Алгоритм работы:
+        - Если встречается одиночная точка '.', она игнорируется.
+        - Если встречается последовательность из двух и более точек, каждая пара точек
+          удаляет один предыдущий символ из результата (если такой символ существует).
+        - Все остальные символы добавляются в результат без изменений.
+
+        :param encryption: Зашифрованная строка, где '.' обозначает потенциальное удаление символов.
+        :type encryption: str
+        :return: Дешифрованная строка после обработки точек.
+        :rtype: str
+
+        Пример использования:
+        >>> decrypt("ab..c")
+        'c'
+        >>> decrypt("a.b...c")
+        'c'
+        """
+    result = []
+    i = 0
+    n = len(encryption)
+
+    while i < n:
+        if encryption[i] == '.':
+            count = 1
+            while i + count < n and encryption[i + count] == '.':
+                count += 1
+
+            if count == 1:
+                pass
+            else:
+                pairs = count // 2
+                for _ in range(pairs):
+                    if result:
+                        result.pop()
+
+
+            i += count
+        else:
+
+            result.append(encryption[i])
+            i += 1
+
+    return ''.join(result)
 
 
 if __name__ == '__main__':
-    data: str = sys.stdin.read()
-    decryption: str = decrypt(data)
+    data = sys.stdin.read().rstrip('\n')
+    decryption = decrypt(data)
     print(decryption)

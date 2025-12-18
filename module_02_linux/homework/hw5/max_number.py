@@ -18,9 +18,26 @@ from flask import Flask
 app = Flask(__name__)
 
 
-@app.route("/max_number/...")
-def max_number():
-    ...
+@app.route("/max_number/<path:number>")
+def max_number(number):
+    """
+        Находит максимальное число из переданной последовательности чисел.
+
+        Параметры:
+        ----------
+        number : str
+            Строка чисел, разделенных слешами (`/`).
+
+        Возвращает:
+        -----------
+        str
+            Сообщение с максимальным числом в HTML-формате.
+        """
+    num_list = number.split("/")
+    max_num = max(num_list)
+    return f"Максимальное число: <b>{max_num}</b>"
+
+
 
 
 if __name__ == "__main__":
