@@ -60,6 +60,7 @@ def add(date: str, number: int):
     -------
     - Возвращает HTTP 400, если дата имеет неверный формат.
     """
+
     try:
         year = int(date[:4])
         month = int(date[4:6])

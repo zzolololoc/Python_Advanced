@@ -27,6 +27,7 @@ def hello_world(name):
         Приветственное сообщение с пожеланием хорошего дня недели.
         Формат сообщения зависит от дня недели.
     """
+
     global weekday
     global days_week
     if weekday == 0 or weekday == 1 or weekday == 3 or weekday == 7:

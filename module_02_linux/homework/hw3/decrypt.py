@@ -58,6 +58,7 @@ def decrypt(encryption: str) -> str:
         >>> decrypt("a.b...c")
         'c'
         """
+
     result = []
     i = 0
     n = len(encryption)

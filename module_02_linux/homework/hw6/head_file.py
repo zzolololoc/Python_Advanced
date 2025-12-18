@@ -49,7 +49,6 @@ def head_file(size: int, relative_path: str):
         HTML-ответ с абсолютным путем к файлу, количеством считанных символов и содержимым.
         В случае ошибки возвращает сообщение об ошибке.
     """
-
     abs_path = os.path.abspath(relative_path)
 
     if not os.path.exists(abs_path):

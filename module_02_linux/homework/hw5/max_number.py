@@ -33,6 +33,7 @@ def max_number(number):
         str
             Сообщение с максимальным числом в HTML-формате.
         """
+
     num_list = number.split("/")
     max_num = max(num_list)
     return f"Максимальное число: <b>{max_num}</b>"

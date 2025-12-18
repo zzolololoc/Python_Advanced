@@ -34,7 +34,6 @@ def get_mean_size(lines) -> float:
     >>> get_mean_size(lines)
     3456.0
     """
-
     sizes = []
 
     for line in lines[1:]:
