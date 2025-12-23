@@ -32,7 +32,7 @@ def get_summary_rss(ps_output_file_path: str) -> str:
     Пример использования:
     >>> get_summary_rss('output_file.txt')
     '123.45 MiB'
-    """
+    """ 
     if not os.path.exists(ps_output_file_path):
         return "К сожалению, такой путь не найден..."
 
