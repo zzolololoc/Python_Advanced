@@ -6,13 +6,16 @@
 """
 
 from flask import Flask
-
+import subprocess
 app = Flask(__name__)
 
 
 @app.route("/uptime", methods=['GET'])
-def uptime() -> str:
-    ...
+def get_uptime() -> str:
+    result = subprocess.check_output(["uptime", "-p"], text=True).strip()
+    uptime = result.replace("up", "")
+    return f"current uptime is {uptime}"
+
 
 
 if __name__ == '__main__':
