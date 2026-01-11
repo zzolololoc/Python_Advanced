@@ -7,13 +7,17 @@
 from typing import Optional
 
 from flask_wtf import FlaskForm
-from wtforms import Field
+from wtforms import Field, ValidationError
 
 
 def number_length(min: int, max: int, message: Optional[str] = None):
-    ...
+    def _number_length(form: FlaskForm, field: Field):
+        if len(message) < min or len(message) > max:
+            raise ValidationError(message)
 
 
 class NumberLength:
     def __init__(self, min: int, max: int, message: Optional[str] = None):
-        ...
+        if len(message) < min or len(message) > max:
+            raise ValidationError(message)
+
